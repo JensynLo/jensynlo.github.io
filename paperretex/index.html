@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PaperReTeX · 论文还原与双语排版</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← 所有项目</a>
+    <a href="https://github.com/JensynLo/PaperReTeX" class="repo" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+  </header>
+  <main>
+    <h1>PaperReTeX<span>.</span></h1>
+    <p>把带文本层的论文 PDF 还原为可编辑的 LaTeX 工程，生成中文译稿和双语对照 PDF。</p>
+    <ol class="steps" aria-label="工作流程">
+      <li><strong>解析版面</strong>用 BabelDOC 提取段落、分栏和公式位置，保留原文的矢量图表。</li>
+      <li><strong>识别公式</strong>用 UniMERNet 将公式图像转换为可编辑的 LaTeX 代码。</li>
+      <li><strong>重建与翻译</strong>将段落和公式写入 LaTeX，用 XeLaTeX 编译。翻译正文时保留公式和引用。</li>
+    </ol>
+    <h2>成品对照</h2>
+    <div class="source"><a href="https://arxiv.org/abs/2606.05102v3">ZipSplat: Fewer Gaussians, Better Splats ↗</a> · Veicht 等 · 27 页中选取 4 页</div>
+    <section aria-label="页面对照">
+      <div class="toolbar">
+        <label>样例页
+          <select id="page">
+            <option value="1">01　标题与摘要</option>
+            <option value="4">04　几何约束</option>
+            <option value="5">05　公式推导</option>
+            <option value="6">06　实验对比</option>
+          </select>
+        </label>
+        <div class="modes" aria-label="右侧文档" role="group">
+          <button data-mode="rebuilt">LaTeX 重建</button>
+          <button data-mode="chinese">中文译稿</button>
+        </div>
+      </div>
+      <div class="sheets">
+        <button class="sheet"><span>原始 PDF</span><img id="original" alt="论文原稿"></button>
+        <button class="sheet"><span id="caption"></span><img id="result" alt="处理结果"></button>
+      </div>
+    </section>
+    <section aria-labelledby="bilingual">
+      <h2 id="bilingual">双语排版</h2>
+      <p class="note">英文原文和中文译稿按段落、图表对齐，排在同一张横向 A3 页面上。点击可放大查看。</p>
+      <button class="sheet wide"><img loading="lazy" src="sample/bilingual.jpg" alt="双语 PDF 首页，左侧英文，右侧中文"></button>
+    </section>
+    <footer>以上示例来自一次本地转换，页面展示预先生成的结果。</footer>
+  </main>
+  <dialog aria-label="放大查看">
+    <form method="dialog"><button>关闭 ×</button></form>
+    <img alt="页面大图">
+  </dialog>
+</body>
+</html>

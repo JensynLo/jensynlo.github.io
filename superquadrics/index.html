@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superquadrics · 曲面与点云对比</title>
+<link rel="stylesheet" href="../lib/demo.css">
+<style>
+body{--accent:#83e1ca;--wash:#14171b}
+h1{font-size:clamp(33px,6vw,72px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;margin:10px 2px;font-weight:600}
+small{color:#a6abb4;font-weight:400;font-variant-numeric:tabular-nums}
+.stage{height:auto;aspect-ratio:1.12;background:radial-gradient(ellipse at 50% 45%,#20252c,#101216);border:1px solid #26292d}
+@media(max-width:620px){
+ .pair{gap:6px}
+ .stage{aspect-ratio:.78;border-radius:8px}
+ figcaption{font-size:14px;display:grid}
+ .row{gap:10px}
+}
+</style>
+<body>
+<header><a href="../index.html">← 所有项目</a><span>04 / 05</span></header>
+<main>
+<h1>Superquadrics</h1>
+<div class="row">
+ <div class="tools" id="examples" aria-label="物体">
+  <button data-key="cantilever">悬臂椅</button><button data-key="air">飞机</button><button data-key="pipe">水管</button><button data-key="moto">摩托车</button>
+ </div>
+ <div class="tools"><button id="color" aria-pressed="true">基元分色</button><button id="reset">复位视角</button></div>
+</div>
+<div class="pair">
+ <figure><figcaption>拟合曲面<small id="parts"></small></figcaption><div class="stage" id="model"></div></figure>
+ <figure><figcaption>GT 点云<small id="count"></small></figcaption><div class="stage" id="gt"></div></figure>
+</div>
+<div class="legend"><span>拖动任一侧同步旋转 · 滚轮缩放</span><span id="dataset"></span></div>
+</main>
+<script src="../lib/three.js"></script>
+<script src="../lib/stage.js"></script>
+<script>const results = {}</script>
+<script src="results/cantilever.js"></script>
+<script src="results/air.js"></script>
+<script src="results/pipe.js"></script>
+<script src="results/moto.js"></script>
+<script src="main.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+* { box-sizing: border-box }
+html { color-scheme: dark }
+body {
+  margin: auto;
+  width: min(90%, 1480px);
+  padding: clamp(38px,5vw,88px) 0 9vw;
+  background: radial-gradient(ellipse at 8% 10%, #161617, transparent 33%), #070707;
+  color: #fafafa;
+  font: 15px/1.6 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+}
+h2 { display: flex; justify-content: space-between; margin: 0; font-weight: 900; line-height: 1.06 }
+footer { text-align: right; margin: 48px 1.7vw 0; text-transform: uppercase }
+a { color: inherit; text-decoration: none }
+footer a, small { font-weight: 700; letter-spacing: .065em; font-size: 12px }
+footer a { padding: 6px 0 }
+footer a:hover { text-decoration: underline }
+p { color: #aaa; margin: 8px 0 0 }
+main { margin: 0 1.7vw }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: min(8vw,125px) 12.5% }
+.cover { overflow: hidden; aspect-ratio: 16/9; background: #182334; transition: filter .3s }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block }
+.plane { background: #252333 }
+.chair { background: #172b2a }
+.chair img,.plane img { object-fit: contain }
+.plane img { transform: scale(1.28) }
+.paper { background: #352c24; display: flex; justify-content: center }
+.paper img { width: 44%; height: auto; align-self: start; transform: translateY(15%) rotate(-8deg); box-shadow: 0 2px 28px #0007 }
+.paper img+img { transform: translateY(10%) rotate(7deg) }
+h2 { align-items: center; text-transform: uppercase; margin: 14px 0 7px; font-size: clamp(23px,2.35vw,40px); letter-spacing: -.035em }
+h2::after { content: "↗"; font-size: .72em; transition: transform .25s }
+small { text-transform: uppercase; font-size: clamp(10px,.8vw,13px); display: block; color: #ddd }
+.grid a:hover h2::after { transform: translate(2px,-3px) }
+.grid a:hover .cover { filter: brightness(1.1) }
+a:focus-visible { outline: 2px solid white; outline-offset: 6px }
+@media(max-width:760px) {
+  .grid { grid-template-columns: 1fr; gap: 58px }
+  main { margin-inline: 0 }
+  footer a { font-size: 10px }
+  h2 { font-size: 7vw }
+  body { padding-bottom: 72px; font-size: 14px }
+}

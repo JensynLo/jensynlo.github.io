@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="交互项目集，涵盖三维重建、多视角生成、几何拟合与论文排版。">
+  <title>项目展示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="grid">
+      <a href="pointsplat/index.html">
+        <div class="cover"><img src="covers/room.jpg" alt="ScanNet++ 房间重建"></div>
+        <h2>PointSplat</h2>
+        <small>Gaussian Splatting · Point Cloud · ScanNet++</small>
+        <p>在图像与点云联合重建的房间里自由漫游，对比实拍、前馈预测和渲染反馈细化后的结果。</p>
+      </a>
+      <a href="zipsplat/index.html">
+        <div class="cover zip"><img src="zipsplat/views/0-2.jpg" alt="ZipSplat 微调后的窗边场景"></div>
+        <h2>ZipSplat</h2>
+        <small>Fine-tuning · Gaussian Splatting</small>
+        <p>拖动分隔线，对照室内实拍图，查看微调前后的重建细节。</p>
+      </a>
+      <a href="mvsam/index.html">
+        <div class="cover plane"><img src="covers/mvsam.webp" alt="多视角重建模型"></div>
+        <h2>MVSAM</h2>
+        <small>Multi-view · SAM 3D Objects · Completion</small>
+        <p>对比 1、3、8 张输入下的重建结果，观察遮挡区域和细节的变化。</p>
+      </a>
+      <a href="superquadrics/index.html">
+        <div class="cover chair"><img src="covers/chair.png" alt="彩色曲面基元拟合的椅子"></div>
+        <h2>Superquadrics</h2>
+        <small>ShapeNet · Shape Fitting · Optimization</small>
+        <p>同步旋转拟合曲面与 GT 点云，按基元着色，查看四个物体的几何细节。</p>
+      </a>
+      <a href="paperretex/index.html">
+        <div class="cover paper"><img src="paperretex/sample/original-1.jpg" alt="英文论文"><img src="paperretex/sample/chinese-1.jpg" alt="中文译稿"></div>
+        <h2>PaperReTeX</h2>
+        <small>PDF · LaTeX · Document Reconstruction</small>
+        <p>从论文 PDF 还原版面与公式，生成 LaTeX 工程，对照原文、重排结果和中文译稿。</p>
+      </a>
+    </div>
+  </main>
+  <footer><a href="https://github.com/JensynLo">GitHub ↗</a></footer>
+</body>
+</html>

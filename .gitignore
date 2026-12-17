@@ -1,0 +1,12 @@
+.DS_Store
+/zipsplat/local/
+*.log
+/art.js
+/home.js
+/covers/views.png
+/superquadrics/automatic/
+/superquadrics/*.js
+!/superquadrics/main.js
+/mvsam/examples/stairs.js
+/paperretex/sample/formulas.js
+/paperretex/sample/f*.png

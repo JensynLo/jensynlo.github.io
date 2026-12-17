@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MVSAM · 多视角三维重建</title>
+<link rel="stylesheet" href="../lib/demo.css">
+<link rel="stylesheet" href="compare.css">
+<body style="--accent:#c2acff;--wash:#211f2b">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="frameBackground" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#eeeafe"/>
+    <feBlend in2="SourceGraphic" mode="difference"/>
+    <feColorMatrix result="mask" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 2 2 0 -0.22"/>
+    <feComposite in="SourceGraphic" operator="in" in2="mask"/>
+  </filter>
+</svg>
+<header><a href="../index.html">← 所有项目</a><span>03 / 05</span></header>
+<main>
+  <div class="row">
+    <h1>MVSAM</h1>
+    <div class="tools"><button id="play">自动旋转</button><button id="reset">复位</button></div>
+  </div>
+  <template id="example">
+    <section>
+      <div class="panes"></div>
+    </section>
+  </template>
+</main>
+<script>const archive = {}</script>
+<script src="examples/roof.js"></script>
+<script src="examples/biplane.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
