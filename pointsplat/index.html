@@ -7,23 +7,23 @@
 <body style="--accent:#8dbfff;--wash:#131c29">
 <header><a href="../index.html">← 所有项目</a><span>01 / 05</span></header>
 <main>
-<h1>PointSplat</h1>
-<p>将多视角图像和点云融合为三维高斯，逐步用渲染误差修正场景。</p>
-
-<div class="row"><h2>房间漫游</h2><div class="tools" id="positions"></div></div>
+<div class="row"><h1 style="margin:0">PointSplat</h1><div class="tools" id="scenes" aria-label="ScanNet++ 场景">
+<button>挂衣间</button><button>办公室</button><button>会议室</button></div></div>
+<div class="row"><span class="number" id="scene"></span><button id="reset">均分画面</button></div>
+<div id="comparison"></div>
+<p class="note">拖动分隔线，对比同一输入视角的实拍图与两种高斯中心调整范围下的渲染结果。</p>
+<div class="row"><h2>房间漫游</h2><button id="load">进入漫游</button></div>
+<div id="walk" hidden>
+<div class="tools" id="positions" style="margin-bottom:12px"></div>
 <div id="room" class="stage" tabindex="0" aria-label="三维房间，拖动环视，WASD 移动" style="background:#19202b">
  <div id="status" class="hint" role="status">正在加载三维高斯…</div>
 </div>
-<div class="legend"><span>ScanNet++ · 251443268c</span><div class="tools"><button id="forward">前进</button><button id="back">后退</button><button id="home">复位</button></div></div>
-<p class="note">漫游使用精简的高斯模型。下方对比保留原始评测图像。</p>
-<div class="row"><h2>留出视角对比</h2><button id="reset">均分画面</button></div>
-<div id="comparison"></div>
-<p class="note">拖动两条白线，或切换下方缩略图。中间为前馈基线 Patch4，右侧为使用三步渲染反馈的 Block3ns。两者使用相同场景和相机，来自不同训练版本。</p>
-
+<div class="legend"><span>拖动环视 · WASD 移动</span><div class="tools"><button id="forward">前进</button><button id="back">后退</button><button id="home">复位</button></div></div>
+</div>
 </main>
 <script src="../lib/compare.js"></script>
 <script src="splat.js"></script>
 <script src="poses.js"></script>
 <script src="main.js"></script>
-<script src="room.js"></script>
+
 </body></html>
