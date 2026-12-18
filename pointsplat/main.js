@@ -1,17 +1,32 @@
 const $=id=>document.getElementById(id)
-let scene,poses,walking=false
-const buttons=[...$('scenes').children]
-function choose(index){
- scene=scenes[index]
- poses=scene.poses
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
- $('scene').textContent='ScanNet++ · '+scene.id
- $('comparison').replaceChildren()
- compare('scenes/'+scene.id,poses.map((_,i)=>'视角 '+(i+1)),['GT','Prediction'],[0,2])
- document.querySelector('.triple').style.aspectRatio='1744 / 1168'
- if(walking)openRoom()
+let scene,poses
+const names=['挂衣间','办公室','会议室']
+const resets=scenes.map((item,index)=>{
+ const card=$('card').content.firstElementChild.cloneNode(true)
+ const title=names[index]
+ card.querySelector('h2').textContent=title
+ card.querySelector('.number').textContent='ScanNet++ · '+item.id
+ const panel=card.querySelector('.comparison')
+ const reset=compare('scenes/'+item.id,item.poses.map((_,i)=>'视角 '+(i+1)),['GT','Prediction'],[0,2],panel)
+ const enter=card.querySelector('.enter')
+ enter.setAttribute('aria-label',title+' 3DGS 漫游')
+ enter.onclick=()=>{
+  scene=item
+  poses=item.poses
+  $('room-title').textContent=title+' · 3DGS'
+  $('walk').showModal()
+  const tiles=[...panel.querySelectorAll('.tiles button')]
+  openRoom(tiles.findIndex(button=>button.getAttribute('aria-pressed')==='true'))
+ }
+ $('gallery').append(card)
+ return reset
+})
+$('reset').onclick=()=>resets.forEach(reset=>reset())
+$('close').onclick=()=>$('walk').close()
+$('walk').onclose=()=>{
+ if(locked())document.exitPointerLock()
+ keys.clear()
 }
-buttons.forEach((b,i)=>b.onclick=()=>choose(i))
 const room=document.querySelector('#room'), statusEl=document.querySelector('#status')
 let eye,az,pitch,viewer
 const rig={fx:.455,fy:.68,cx:.5,cy:.5,
@@ -30,16 +45,6 @@ function go(i){
  az=Math.atan2(w[2][1],w[2][0]);pitch=Math.asin(w[2][2]);update()
  for(const [j,button] of [...document.querySelector('#positions').children].entries())button.setAttribute('aria-pressed',j===i)
 }
-function mode(walk){
- walking=walk
- $('photos').hidden=walk
- $('walk').hidden=!walk
- $('images').setAttribute('aria-pressed',!walk)
- $('load').setAttribute('aria-pressed',walk)
- if(walk)openRoom()
-}
-$('images').onclick=()=>mode(false)
-$('load').onclick=()=>mode(true)
 scenes[0].poses.forEach((_,i)=>{
  const b=document.createElement('button')
  b.textContent='视角 '+(i+1)
@@ -47,7 +52,6 @@ scenes[0].poses.forEach((_,i)=>{
  $('positions').append(b)
 })
 $('home').onclick=()=>go(0)
-choose(0)
 
 const keys=new Set()
 const locked=()=>document.pointerLockElement===room
@@ -98,7 +102,7 @@ document.addEventListener('mousemove',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(!locked()||e.metaKey||e.ctrlKey||e.altKey)return
- if(e.code==='Escape'){document.exitPointerLock();return}
+ if(e.code==='Escape'){e.preventDefault();document.exitPointerLock();return}
  if(/^Key[WASDQE]$/.test(e.code)){e.preventDefault();keys.add(e.code)}
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -123,9 +127,9 @@ function ready(){
  room.style.background='#131c29'
  statusEl.textContent=matchMedia('(pointer:coarse)').matches?'拖动环视':'左键点击进入第一人称'
 }
-function openRoom(){
- room.style.background='center / cover url(scenes/'+scene.id+'/0-2.jpg)'
- go(0)
+function openRoom(index){
+ room.style.background='center / cover url(scenes/'+scene.id+'/'+index+'-2.jpg)'
+ go(index)
  if(viewer?.dataId===scene.id){
   ready()
   return

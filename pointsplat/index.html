@@ -4,21 +4,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PointSplat</title>
 <link rel="stylesheet" href="../lib/demo.css">
+<style>
+body{max-width:1680px;padding-inline:4vw}
+h1{margin:0}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+.scene-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:21px}
+.triple{aspect-ratio:1744/1168}
+.tiles{gap:6px}
+.tiles span{font-size:11px;padding:1px 4px}
+.tags{color:#c4cbd5;font-size:13px}
+dialog{width:min(1150px,96vw);padding:18px;background:#101318;color:inherit;border:1px solid var(--line);border-radius:18px}
+dialog::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+dialog .row{margin:0 0 12px}
+dialog p{margin-bottom:0}
+@media(max-width:960px){#gallery{grid-template-columns:1fr;gap:28px}#gallery section{max-width:680px;width:100%;margin:auto}}
+</style>
 <body style="--accent:#8dbfff;--wash:#131c29">
 <header><a href="../index.html">← 所有项目</a><span>01 / 05</span></header>
 <main>
-<div class="row"><h1 style="margin:0">PointSplat</h1><div class="tools" id="scenes" aria-label="ScanNet++ 场景">
-<button>挂衣间</button><button>办公室</button><button>会议室</button></div></div>
-<div class="row">
- <div class="tools"><button id="images" aria-pressed="true">图像对比</button><button id="load" aria-pressed="false">3DGS 漫游</button></div>
- <span class="number" id="scene"></span>
-</div>
-<section id="photos">
- <div id="comparison"></div>
- <button id="reset">均分画面</button>
-</section>
-<section id="walk" hidden>
- <div id="room" class="stage" tabindex="0" aria-label="点击进入第一人称漫游" style="height:clamp(320px,60vh,720px);cursor:crosshair">
+<div class="row"><h1>PointSplat</h1><button id="reset">均分画面</button></div>
+<div id="gallery"></div>
+<template id="card">
+ <section>
+  <div class="scene-head">
+   <div><h2></h2><span class="number"></span></div>
+   <button class="enter" aria-haspopup="dialog">3DGS 漫游 ↗</button>
+  </div>
+  <div class="comparison"></div>
+ </section>
+</template>
+<dialog id="walk" aria-labelledby="room-title">
+ <div class="row"><h2 id="room-title"></h2><button id="close">关闭 ×</button></div>
+<div id="room" class="stage" tabindex="0" aria-label="点击进入第一人称漫游" style="height:clamp(320px,60vh,720px);cursor:crosshair">
   <div id="status" class="hint">正在加载三维高斯…</div>
  </div>
  <div class="legend">
@@ -26,11 +45,11 @@
   <button id="home">复位</button>
  </div>
  <p class="note">左键点击画面进入第一人称，移动鼠标环视。WASD 移动，Q 下降，E 上升，Esc 退出。</p>
-</section>
+</dialog>
 </main>
-<script src="../lib/compare.js?v=2"></script>
+<script src="../lib/compare.js?v=3"></script>
 <script src="splat.js"></script>
 <script src="poses.js"></script>
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 
 </body></html>
