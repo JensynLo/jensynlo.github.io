@@ -9,21 +9,28 @@
 <main>
 <div class="row"><h1 style="margin:0">PointSplat</h1><div class="tools" id="scenes" aria-label="ScanNet++ 场景">
 <button>挂衣间</button><button>办公室</button><button>会议室</button></div></div>
-<div class="row"><span class="number" id="scene"></span><button id="reset">均分画面</button></div>
-<div id="comparison"></div>
-<p class="note">拖动分隔线，对比同一输入视角的实拍图与两种高斯中心调整范围下的渲染结果。</p>
-<div class="row"><h2>房间漫游</h2><button id="load">进入漫游</button></div>
-<div id="walk" hidden>
-<div class="tools" id="positions" style="margin-bottom:12px"></div>
-<div id="room" class="stage" tabindex="0" aria-label="三维房间，拖动环视，WASD 移动" style="background:#19202b">
- <div id="status" class="hint" role="status">正在加载三维高斯…</div>
+<div class="row">
+ <div class="tools"><button id="images" aria-pressed="true">图像对比</button><button id="load" aria-pressed="false">3DGS 漫游</button></div>
+ <span class="number" id="scene"></span>
 </div>
-<div class="legend"><span>拖动环视 · WASD 移动</span><div class="tools"><button id="forward">前进</button><button id="back">后退</button><button id="home">复位</button></div></div>
-</div>
+<section id="photos">
+ <div id="comparison"></div>
+ <button id="reset">均分画面</button>
+</section>
+<section id="walk" hidden>
+ <div id="room" class="stage" tabindex="0" aria-label="点击进入第一人称漫游" style="height:clamp(320px,60vh,720px);cursor:crosshair">
+  <div id="status" class="hint">正在加载三维高斯…</div>
+ </div>
+ <div class="legend">
+  <div id="positions" class="tools"></div>
+  <button id="home">复位</button>
+ </div>
+ <p class="note">左键点击画面进入第一人称，移动鼠标环视。WASD 移动，Q 下降，E 上升，Esc 退出。</p>
+</section>
 </main>
-<script src="../lib/compare.js"></script>
+<script src="../lib/compare.js?v=2"></script>
 <script src="splat.js"></script>
 <script src="poses.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 
 </body></html>

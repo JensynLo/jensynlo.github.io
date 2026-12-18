@@ -7,7 +7,7 @@ function choose(index){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
  $('scene').textContent='ScanNet++ · '+scene.id
  $('comparison').replaceChildren()
- compare('scenes/'+scene.id,poses.map((_,i)=>'视角 '+(i+1)),['GT','小幅调整','大范围调整'])
+ compare('scenes/'+scene.id,poses.map((_,i)=>'视角 '+(i+1)),['GT','Prediction'],[0,2])
  document.querySelector('.triple').style.aspectRatio='1744 / 1168'
  if(walking)openRoom()
 }
@@ -16,7 +16,7 @@ const room=document.querySelector('#room'), statusEl=document.querySelector('#st
 let eye,az,pitch,viewer
 const rig={fx:.455,fy:.68,cx:.5,cy:.5,
  error(text){statusEl.textContent=text},
- repaint(){if(viewer?.dataId===scene.id && viewer.drawN){viewer.draw();statusEl.textContent='拖动环视 · WASD 移动 · 滚轮前进或后退'}}
+ repaint(){if(viewer?.dataId===scene.id && viewer.drawN){viewer.draw()}}
 }
 function update(){
  const c=Math.cos(az),s=Math.sin(az),a=Math.cos(pitch),b=Math.sin(pitch)
@@ -30,40 +30,104 @@ function go(i){
  az=Math.atan2(w[2][1],w[2][0]);pitch=Math.asin(w[2][2]);update()
  for(const [j,button] of [...document.querySelector('#positions').children].entries())button.setAttribute('aria-pressed',j===i)
 }
-function move(forward,right){
- const c=Math.cos(az),s=Math.sin(az)
- eye[0]+=forward*c+right*s; eye[1]+=forward*s-right*c;update()
+function mode(walk){
+ walking=walk
+ $('photos').hidden=walk
+ $('walk').hidden=!walk
+ $('images').setAttribute('aria-pressed',!walk)
+ $('load').setAttribute('aria-pressed',walk)
+ if(walk)openRoom()
 }
+$('images').onclick=()=>mode(false)
+$('load').onclick=()=>mode(true)
 scenes[0].poses.forEach((_,i)=>{
- const b=document.createElement('button');b.textContent='视角 '+(i+1)
- b.onclick=()=>go(i);document.querySelector('#positions').append(b)
+ const b=document.createElement('button')
+ b.textContent='视角 '+(i+1)
+ b.onclick=()=>go(i)
+ $('positions').append(b)
 })
+$('home').onclick=()=>go(0)
 choose(0)
-document.querySelector('#forward').onclick=()=>move(.16,0)
-document.querySelector('#back').onclick=()=>move(-.16,0)
-document.querySelector('#home').onclick=()=>go(0)
-let x,y
-room.onpointerdown=e=>{x=e.clientX;y=e.clientY;room.setPointerCapture(e.pointerId)}
-room.onpointermove=e=>{
- if(!room.hasPointerCapture(e.pointerId))return
- az+=(e.clientX-x)*.004;pitch=Math.min(1.45,Math.max(-1.45,pitch+(e.clientY-y)*.004))
- x=e.clientX;y=e.clientY;update()
+
+const keys=new Set()
+const locked=()=>document.pointerLockElement===room
+let animation,last
+function look(dx,dy){
+ az-=dx*.0025
+ pitch=Math.max(-1.55,Math.min(1.55,pitch-dy*.0025))
+ update()
 }
-room.onwheel=e=>{e.preventDefault();move(Math.max(-.16,Math.min(.16,-e.deltaY*.0015)),0)}
-window.addEventListener('keydown',e=>{
- if(!walking||e.metaKey||e.ctrlKey||e.altKey)return
- const d={w:[.075,0],a:[0,-.075],s:[-.075,0],d:[0,.075]}[e.key.toLowerCase()]
- if(d)move(...d)
+function tick(now){
+ if(!locked())return
+ const dt=Math.max(0,Math.min(.06,(now-last)/1000))
+ last=now
+ const forward=keys.has('KeyW')-keys.has('KeyS')
+ const right=keys.has('KeyD')-keys.has('KeyA')
+ const up=keys.has('KeyE')-keys.has('KeyQ')
+ if(forward||right||up){
+  const c=Math.cos(az),s=Math.sin(az)
+  const distance=1.35*dt/Math.hypot(forward,right,up)
+  eye[0]+=distance*(forward*c+right*s)
+  eye[1]+=distance*(forward*s-right*c)
+  eye[2]+=distance*up
+  update()
+ }
+ animation=requestAnimationFrame(tick)
+}
+function lockError(){
+ statusEl.textContent='请允许鼠标锁定后再次点击，或拖动环视'
+}
+room.onclick=e=>{
+ if(e.button!==0||e.pointerType==='touch'||locked()||viewer?.dataId!==scene.id)return
+ if(!room.requestPointerLock)return lockError()
+ room.focus({preventScroll:true})
+ room.requestPointerLock()?.catch(lockError)
+}
+document.addEventListener('pointerlockerror',lockError)
+document.addEventListener('pointerlockchange',()=>{
+ keys.clear()
+ cancelAnimationFrame(animation)
+ if(locked()){
+  statusEl.textContent='Esc 退出第一人称'
+  last=performance.now()
+  animation=requestAnimationFrame(tick)
+ }else statusEl.textContent='左键点击进入第一人称'
 })
+document.addEventListener('mousemove',e=>{
+ if(locked())look(e.movementX,e.movementY)
+})
+document.addEventListener('keydown',e=>{
+ if(!locked()||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.code==='Escape'){document.exitPointerLock();return}
+ if(/^Key[WASDQE]$/.test(e.code)){e.preventDefault();keys.add(e.code)}
+})
+window.addEventListener('keyup',e=>keys.delete(e.code))
+window.addEventListener('blur',()=>{
+ keys.clear()
+ if(locked())document.exitPointerLock()
+})
+let x,y
+room.onpointerdown=e=>{
+ if(locked()||e.button!==0||viewer?.dataId!==scene.id)return
+ x=e.clientX;y=e.clientY
+ room.setPointerCapture(e.pointerId)
+}
+room.onpointermove=e=>{
+ if(locked()||!room.hasPointerCapture(e.pointerId))return
+ look(e.clientX-x,e.clientY-y)
+ x=e.clientX;y=e.clientY
+}
 const pending=new Set()
+function ready(){
+ viewer.cv.style.visibility='visible'
+ room.style.background='#131c29'
+ statusEl.textContent=matchMedia('(pointer:coarse)').matches?'拖动环视':'左键点击进入第一人称'
+}
 function openRoom(){
- walking=true
- $('walk').hidden=false
- $('load').hidden=true
- room.style.background='center / cover url(scenes/'+scene.id+'/0-1.jpg)'
+ room.style.background='center / cover url(scenes/'+scene.id+'/0-2.jpg)'
  go(0)
  if(viewer?.dataId===scene.id){
-  viewer.cv.style.visibility='visible'
+  ready()
   return
  }
  if(viewer)viewer.cv.style.visibility='hidden'
@@ -72,22 +136,21 @@ function openRoom(){
  if(pending.has(id))return
  pending.add(id)
  const script=document.createElement('script')
- script.src='scenes/'+id+'/room.js'
+ script.src='scenes/'+id+'/model.js'
  script.onload=()=>{script.remove();pending.delete(id)}
  script.onerror=()=>{
   script.onload()
-  if(scene.id===id){statusEl.textContent='加载失败，请重试';$('load').hidden=false}
+  if(scene.id===id){statusEl.textContent='加载失败，请重试'}
  }
  document.head.append(script)
 }
-$('load').onclick=openRoom
 function loadRoom(id,encoded){
  if(scene.id!==id)return
  try{
   viewer??=new SplatView(room,rig)
   const data=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):decode(encoded)
   viewer.setData(data.buffer,data.length/32,id)
-  viewer.cv.style.visibility="visible"
+  ready()
  }catch(e){rig.error('三维预览需要 WebGL 2 · '+e.message)}
 }
 function decode(encoded){
